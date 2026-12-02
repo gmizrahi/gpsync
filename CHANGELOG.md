@@ -7,6 +7,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.8.2]
+
+A maintenance release that updates dependencies. Nothing changes in how
+gpsync runs.
+
+### Changed
+
+- **Dependencies:** `modernc.org/sqlite` 1.62.0, `golang.org/x/crypto`
+  0.59.0, `golang.org/x/image` 0.48.0, `golang.org/x/oauth2` 0.38.0,
+  `golang.org/x/sys` 0.50.0, `github.com/spf13/pflag` 1.1.0 and
+  `gopkg.in/ini.v1` 1.68.0. `--help` looks as before: the new `pflag` would
+  have shown every switch as `--all[=true|false]`. (#97)
+- **The build pipelines use newer actions:** `actions/setup-go` 7.1.0 and
+  `github/codeql-action` 4.39.5. (#99, #103)
+
 ## [0.8.1]
 
 Release files now carry build provenance you can check, and the database
@@ -478,7 +493,8 @@ These come from the Google Photos API itself, not from gpsync. See
 - Each user must create their own Google API credentials. See
   [docs/setup.md](docs/setup.md).
 
-[Unreleased]: https://github.com/gmizrahi/gpsync/compare/v0.8.1...HEAD
+[Unreleased]: https://github.com/gmizrahi/gpsync/compare/v0.8.2...HEAD
+[0.8.2]: https://github.com/gmizrahi/gpsync/compare/v0.8.1...v0.8.2
 [0.8.1]: https://github.com/gmizrahi/gpsync/compare/v0.8.0...v0.8.1
 [0.8.0]: https://github.com/gmizrahi/gpsync/compare/v0.7.1...v0.8.0
 [0.7.1]: https://github.com/gmizrahi/gpsync/compare/v0.7.0...v0.7.1
