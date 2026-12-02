@@ -30,9 +30,22 @@ func orderedFlagUsages(fs *pflag.FlagSet) string {
 	ordered := pflag.NewFlagSet(fs.Name(), pflag.ContinueOnError)
 	ordered.SortFlags = false
 	for _, f := range append(short, long...) {
-		ordered.AddFlag(f)
+		ordered.AddFlag(plainBool(f))
 	}
 	return ordered.FlagUsages()
+}
+
+// plainBool returns a copy of a boolean flag that pflag lists by name alone.
+// From pflag 1.1.0 every switch is otherwise shown as --all[=true|false].
+// Embedding the Value interface hides the IsBoolFlag method pflag looks for.
+// Only the copy used for rendering is changed, so parsing is unaffected.
+func plainBool(f *pflag.Flag) *pflag.Flag {
+	if f.Value.Type() != "bool" {
+		return f
+	}
+	c := *f
+	c.Value = struct{ pflag.Value }{f.Value}
+	return &c
 }
 
 // useShorthandFirstFlagOrder makes every command under root list its flags

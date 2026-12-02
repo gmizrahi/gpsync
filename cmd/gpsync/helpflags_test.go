@@ -58,3 +58,14 @@ func TestHelp_ShorthandFlagsListedFirst(t *testing.T) {
 		}
 	}
 }
+
+// Switches are listed by name alone, not as --all[=true|false], and a false
+// default stays unmentioned.
+func TestHelp_BoolFlagsHaveNoValueSuffix(t *testing.T) {
+	out := renderHelp(t, "recheck")
+	for _, unwanted := range []string{"true|false", "(default false)"} {
+		if strings.Contains(out, unwanted) {
+			t.Errorf("gpsync recheck --help contains %q:\n%s", unwanted, out)
+		}
+	}
+}
